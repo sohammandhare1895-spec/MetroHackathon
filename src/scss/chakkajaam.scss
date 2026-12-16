@@ -1,0 +1,61 @@
+// ChakkaJaam Design System - SCSS Architecture Source
+// Compiles to structured tokens & responsive side-lane command center rules
+
+$palette: (
+  'obsidian': #070b14,
+  'slate-deep': #0f172a,
+  'amber-nagpur': #f59e0b,
+  'saffron-glow': #fbbf24,
+  'emerald-free': #10b981,
+  'crimson-full': #ef4444,
+  'cyan-gps': #06b6d4,
+  'ivory-ink': #f8fafc,
+  'muted-ink': #94a3b8
+);
+
+$radii: (
+  'sm': 10px,
+  'md': 16px,
+  'lg': 24px,
+  'xl': 32px,
+  'pill': 9999px
+);
+
+@mixin glass-panel($opacity: 0.72, $blur: 18px) {
+  background: rgba(15, 23, 42, $opacity);
+  backdrop-filter: blur($blur);
+  -webkit-backdrop-filter: blur($blur);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: 0 24px 60px -15px rgba(0, 0, 0, 0.65);
+}
+
+@mixin mode-accent-bar($color, $glow) {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid rgba($color, 0.45);
+  transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.32s ease;
+
+  &:hover {
+    transform: translateY(-6px) scale(1.01);
+    box-shadow: 0 28px 65px -12px rgba($glow, 0.38);
+  }
+}
+
+.cj-command-shell {
+  min-height: 100vh;
+  background-color: map-get($palette, 'obsidian');
+  color: map-get($palette, 'ivory-ink');
+  font-family: 'Space Grotesk', 'Plus Jakarta Sans', system-ui, sans-serif;
+
+  &__free-bar {
+    @include glass-panel(0.78, 20px);
+    @include mode-accent-bar(#10b981, #10b981);
+    border-radius: map-get($radii, 'lg');
+  }
+
+  &__paid-bar {
+    @include glass-panel(0.78, 20px);
+    @include mode-accent-bar(#f59e0b, #f59e0b);
+    border-radius: map-get($radii, 'lg');
+  }
+}
