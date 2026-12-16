@@ -1,0 +1,26 @@
+{
+  "name": "chakkajaam-nagpur-parking",
+  "version": "1.0.0",
+  "description": "ChakkaJaam: Nagpur Hidden Side-Lane Smart Parking Grid (No Login, Excel/Google Sheet Synced, OpenStreetMap + Camera Evidence Gallery)",
+  "private": false,
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "build:ts": "tsc",
+    "build:excel": "python scripts/build_excel_databases.py",
+    "dev": "npx serve ."
+  },
+  "keywords": [
+    "nagpur",
+    "smart-parking",
+    "openstreetmaps",
+    "leaflet",
+    "civic-tech",
+    "chakkajaam",
+    "xlsx",
+    "google-sheets"
+  ],
+  "license": "MIT",
+  "devDependencies": {
+    "typescript": "^5.6.3"
+  }
+}
