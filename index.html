@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ChakkaJaam — Nagpur Hidden Side-Lane Smart Parking Grid</title>
+  <meta name="description" content="Zero-login civic smart-parking grid for Nagpur. Find verified Free and Paid Guarded side-lane parking near Sitabuldi, Dharampeth & Sadar on OpenStreetMap." />
+  <meta name="theme-color" content="#050811" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/design-system.css" />
+  <link rel="stylesheet" href="css/landing.css" />
+  <script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"></script>
+</head>
+<body>
+  <div class="cj-grid-backdrop" aria-hidden="true"></div>
+
+  <header class="cj-topbar">
+    <div class="cj-container cj-topbar__inner">
+      <a class="cj-brand" href="index.html">
+        <span class="cj-brand__logo" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+            <path d="M5 18V6H12.5C15.5 6 17.5 7.8 17.5 10.4C17.5 13 15.5 14.8 12.5 14.8H8.5V18H5Z" fill="#050811"/>
+            <circle cx="17.5" cy="17.5" r="3" fill="#050811"/>
+          </svg>
+        </span>
+        <span>
+          <span class="cj-brand__title">ChakkaJaam</span>
+          <span class="cj-brand__sub" data-i18n="brandSub">Nagpur Side-Lane Parking Grid</span>
+        </span>
+      </a>
+
+      <div class="cj-topbar__actions">
+        <span class="cj-pill cj-pill--live">
+          <span class="cj-pulse-dot"></span>
+          <span data-i18n="noLoginPill">No Login • Instant Access</span>
+        </span>
+
+        <div class="cj-lang-switcher" role="group" aria-label="Language selector">
+          <button class="cj-lang-btn is-active" data-lang="en" type="button">EN</button>
+          <button class="cj-lang-btn" data-lang="mr" type="button">मराठी</button>
+          <button class="cj-lang-btn" data-lang="hi" type="button">हिंदी</button>
+        </div>
+
+        <a class="cj-btn cj-btn--ghost cj-btn--sm" href="operator.html" data-i18n="operatorBtn">
+          Live Sheet &amp; NMC Console
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="cj-container">
+    <!-- HERO + TWO SIGNATURE MODE BARS -->
+    <section class="cj-hero">
+      <div class="cj-hero__eyebrow">
+        <span>⚡</span>
+        <span data-i18n="heroEyebrow">SOLVING NAGPUR'S HIDDEN SIDE-LANE PARKING • SITABULDI • DHARAMPETH • SADAR</span>
+      </div>
+
+      <h1 class="cj-hero__headline">
+        <span class="cj-gradient-text" data-i18n="heroTitle">Stop Choking Main Streets. Park 40m Inside Verified Side Lanes.</span>
+      </h1>
+
+      <p class="cj-hero__sub" data-i18n="heroSubtitle">
+        Usable side-lane parking exists across Nagpur — it's just invisible. Choose FREE or PAID below with zero login. Your GPS loads automatically and OpenStreetMap shows ONLY verified Excel/Google Sheet parking lanes near you.
+      </p>
+
+      <!-- LOGIC 1: TWO OPTIONS — FREE BAR & PAID BAR -->
+      <div class="cj-mode-grid">
+        <!-- FREE BAR -> LOGIC 2 -->
+        <a href="free.html" class="cj-mode-bar cj-mode-bar--free" id="freeModeBar">
+          <div>
+            <div class="cj-mode-bar__top">
+              <span class="cj-mode-bar__tag">OPTION 01 • DATABASE 1 (FREE EXCEL/SHEET)</span>
+              <span class="cj-status-badge cj-status-badge--available" id="landingFreeCount">Loading DB1...</span>
+            </div>
+
+            <h2 class="cj-mode-bar__title" style="margin-top: 1rem;">FREE</h2>
+            <p style="color: var(--cj-text-muted); font-size: 0.92rem; margin-top: 0.45rem;" data-i18n="freeCardDesc">
+              Verified public &amp; residential-edge Nagpur side lanes at ₹0 cost.
+            </p>
+          </div>
+
+          <ul class="cj-mode-bar__points">
+            <li><span>✔</span> <span data-i18n="freePoint1">PARKING YOURS • RESPONSIBILITY YOURS</span></li>
+            <li><span>✔</span> <span data-i18n="freePoint2">Auto-GPS + OpenStreetMap (DB1 Free Lanes Only)</span></li>
+            <li><span>✔</span> <span data-i18n="freePoint3">Live Available / Not Available Sync + Vehicle Camera</span></li>
+          </ul>
+
+          <div class="cj-mode-bar__statement">
+            “You parked, your responsibility”
+          </div>
+
+          <div class="cj-mode-bar__footer">
+            <span class="cj-mode-bar__cta" style="color: var(--cj-free-emerald-bright);" data-i18n="openFreeBtn">
+              Open FREE Parking Map →
+            </span>
+            <span class="cj-pill">₹0 / Hour</span>
+          </div>
+        </a>
+
+        <!-- PAID BAR -> LOGIC 3 -->
+        <a href="paid.html" class="cj-mode-bar cj-mode-bar--paid" id="paidModeBar">
+          <div>
+            <div class="cj-mode-bar__top">
+              <span class="cj-mode-bar__tag">OPTION 02 • DATABASE 2 (PAID + FREE SHEET)</span>
+              <span class="cj-status-badge cj-status-badge--paid" id="landingPaidCount">Loading DB2...</span>
+            </div>
+
+            <h2 class="cj-mode-bar__title" style="margin-top: 1rem;">PAID</h2>
+            <p style="color: var(--cj-text-muted); font-size: 0.92rem; margin-top: 0.45rem;" data-i18n="paidCardDesc">
+              Guarded paid parking plazas &amp; hybrid free lanes across Nagpur.
+            </p>
+          </div>
+
+          <ul class="cj-mode-bar__points">
+            <li><span>🛡️</span> <span data-i18n="paidPoint1">SECURITY GUARD AVAILABILITY • CCTV &amp; TOKEN</span></li>
+            <li><span>✔</span> <span data-i18n="paidPoint2">PARKING YOURS • RESPONSIBILITY OURS</span></li>
+            <li><span>✔</span> <span data-i18n="paidPoint3">Auto-GPS + OpenStreetMap (DB2 Paid + Free Lanes)</span></li>
+          </ul>
+
+          <div class="cj-mode-bar__statement">
+            “You parked, our responsibility”
+          </div>
+
+          <div class="cj-mode-bar__footer">
+            <span class="cj-mode-bar__cta" style="color: var(--cj-paid-gold);" data-i18n="openPaidBtn">
+              Open PAID + FREE Map →
+            </span>
+            <span class="cj-pill">Guard Protected</span>
+          </div>
+        </a>
+      </div>
+
+      <!-- LIVE IMPACT KPIs -->
+      <div class="cj-kpi-strip">
+        <div class="cj-kpi-card">
+          <div class="cj-kpi-card__num" id="kpiTotalSpots" style="color: var(--cj-free-emerald-bright);">--</div>
+          <div class="cj-kpi-card__label" data-i18n="kpi1">Verified Side-Lane &amp; Guarded Zones Loaded</div>
+        </div>
+        <div class="cj-kpi-card">
+          <div class="cj-kpi-card__num" id="kpiTotalCapacity" style="color: var(--cj-paid-gold);">--</div>
+          <div class="cj-kpi-card__label" data-i18n="kpi2">2W + 4W Vehicles Diverted off Main Kerbs</div>
+        </div>
+        <div class="cj-kpi-card">
+          <div class="cj-kpi-card__num" style="color: var(--cj-cyan-gps);">14 → 2.5m</div>
+          <div class="cj-kpi-card__label" data-i18n="kpi3">Target Peak-Hour Parking Search Time Drop</div>
+        </div>
+        <div class="cj-kpi-card">
+          <div class="cj-kpi-card__num" id="kpiGalleryCount" style="color: #c4b5fd;">0</div>
+          <div class="cj-kpi-card__label" data-i18n="kpi4">Vehicle Photos Saved in Local Camera Gallery</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- INTERACTIVE PROBLEM STATEMENT SIMULATOR -->
+    <section class="cj-section">
+      <div class="cj-section__head">
+        <div>
+          <h2 class="cj-section__title" data-i18n="simTitle">Main Street Choke vs. Hidden Side-Lane Relief</h2>
+          <p class="cj-section__desc" data-i18n="simDesc">
+            Inspect how shifting just 35–60 kerbside vehicles 40 metres into parallel side lanes restores two-lane flow in Nagpur's busiest commercial hubs.
+          </p>
+        </div>
+      </div>
+
+      <div class="cj-panel">
+        <div class="cj-corridor-tabs" id="corridorTabs">
+          <button class="cj-corridor-tab is-active" data-corridor="sitabuldi" type="button">Sitabuldi Main Rd ↔ Modi Lanes</button>
+          <button class="cj-corridor-tab" data-corridor="dharampeth" type="button">West High Court Rd ↔ Traffic Park Lane</button>
+          <button class="cj-corridor-tab" data-corridor="sadar" type="button">Residency Rd Sadar ↔ Haldiram Rear Lane</button>
+        </div>
+
+        <div class="cj-compare-grid" id="corridorCompareGrid"></div>
+      </div>
+    </section>
+
+    <!-- ZERO-HARDWARE SCALABILITY & MEASURING SUCCESS -->
+    <section class="cj-section">
+      <div class="cj-section__head">
+        <div>
+          <h2 class="cj-section__title" data-i18n="roadmapTitle">Start Small, Zero Expensive Sensors, Scale Across Nagpur</h2>
+          <p class="cj-section__desc" data-i18n="roadmapDesc">
+            Built for everyday two-wheeler riders, families, shopkeepers, Nagpur Municipal Corporation (NMC) &amp; Traffic Police.
+          </p>
+        </div>
+      </div>
+
+      <div class="cj-roadmap-grid">
+        <article class="cj-roadmap-card">
+          <div class="cj-roadmap-card__step">PHASE 01 • ZERO HARDWARE</div>
+          <h3 style="margin-bottom: 0.45rem;">Excel / Google Sheet + QR Signboards</h3>
+          <p style="color: var(--cj-text-muted); font-size: 0.9rem;">
+            Local shopkeepers, watchmen, and traffic wardens toggle <strong>Available / Not Available</strong> in a shared Google Sheet or Excel file. Printed weatherproof QR signs at Sitabuldi &amp; Dharampeth corners open ChakkaJaam with zero login.
+          </p>
+        </article>
+
+        <article class="cj-roadmap-card">
+          <div class="cj-roadmap-card__step">PHASE 02 • DRIVER TRUST</div>
+          <h3 style="margin-bottom: 0.45rem;">Side-Lane Lighting + Camera Proof</h3>
+          <p style="color: var(--cj-text-muted); font-size: 0.9rem;">
+            Every lane lists exact distance from the main road (e.g. 42m), streetlight rating, and Security Guard status. Built-in watermarked Camera saves vehicle photo + GPS directly into the driver's gallery.
+          </p>
+        </article>
+
+        <article class="cj-roadmap-card">
+          <div class="cj-roadmap-card__step">PHASE 03 • HOW WE KNOW IT WORKS</div>
+          <h3 style="margin-bottom: 0.45rem;">Measurable Traffic Relief KPIs</h3>
+          <p style="color: var(--cj-text-muted); font-size: 0.9rem;">
+            Track (1) Main-street kerb violation drop counted by Traffic Police, (2) Average parking search time drop (14m → 2.5m), (3) Side-lane occupancy %, and (4) Repeat local driver usage across wards.
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <!-- EXCEL & GOOGLE SHEET DATABASE CONTROL -->
+    <section class="cj-section">
+      <div class="cj-panel">
+        <div class="cj-section__head" style="margin-bottom: 0.75rem;">
+          <div>
+            <h2 class="cj-section__title">Live Excel (.xlsx) &amp; Google Sheet Database Connector</h2>
+            <p class="cj-section__desc">
+              By default, ChakkaJaam reads real Nagpur Excel spreadsheets in <code>data/</code>. You can also download the templates or paste published Google Sheet CSV URLs to control <strong>Available / Not Available</strong> live.
+            </p>
+          </div>
+          <a class="cj-btn cj-btn--cyan cj-btn--sm" href="operator.html">Open Full Sheet Editor →</a>
+        </div>
+
+        <div class="cj-sheet-grid">
+          <div class="cj-compare-box">
+            <h4 style="color: var(--cj-free-emerald-bright); margin-bottom: 0.5rem;">Database 1: FREE Side-Lane Parking</h4>
+            <p style="font-size: 0.84rem; color: var(--cj-text-muted); margin-bottom: 0.7rem;">
+              Powers <code>free.html</code> exclusively. Download or connect your Google Sheet CSV link:
+            </p>
+            <div style="display: flex; gap: 0.5rem; flex-wrap: wrap; margin-bottom: 0.7rem;">
+              <a class="cj-btn cj-btn--sm" href="data/nagpur_free_parking.xlsx" download>⬇ Download Free DB (.xlsx)</a>
+              <a class="cj-btn cj-btn--sm" href="data/nagpur_free_parking.csv" download>⬇ Free DB (.csv)</a>
+            </div>
+            <input id="landingFreeSheetUrl" class="cj-input" type="url" placeholder="Paste Google Sheet published CSV URL for FREE DB (optional)" />
+          </div>
+
+          <div class="cj-compare-box">
+            <h4 style="color: var(--cj-paid-gold); margin-bottom: 0.5rem;">Database 2: PAID + FREE Parking</h4>
+            <p style="font-size: 0.84rem; color: var(--cj-text-muted); margin-bottom: 0.7rem;">
+              Powers <code>paid.html</code> exclusively (Guarded Paid + Free zones):
+            </p>
+            <div style="display: flex; gap: 0.5rem; flex-wrap: wrap; margin-bottom: 0.7rem;">
+              <a class="cj-btn cj-btn--sm" href="data/nagpur_paid_free_parking.xlsx" download>⬇ Download Paid+Free DB (.xlsx)</a>
+              <a class="cj-btn cj-btn--sm" href="data/nagpur_paid_free_parking.csv" download>⬇ Paid+Free DB (.csv)</a>
+            </div>
+            <input id="landingPaidSheetUrl" class="cj-input" type="url" placeholder="Paste Google Sheet published CSV URL for PAID+FREE DB (optional)" />
+          </div>
+        </div>
+
+        <div style="margin-top: 1rem; display: flex; gap: 0.75rem; flex-wrap: wrap;">
+          <button id="saveLandingSheetUrlsBtn" class="cj-btn cj-btn--emerald cj-btn--sm" type="button">Save &amp; Sync Google Sheet URLs</button>
+          <button id="resetLandingSheetUrlsBtn" class="cj-btn cj-btn--ghost cj-btn--sm" type="button">Use Built-in Nagpur Excel Databases</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="cj-footer">
+    <div class="cj-container cj-footer__inner">
+      <div>
+        <strong>ChakkaJaam</strong> — Nagpur Hidden Side-Lane Smart Parking Initiative • OpenStreetMap + SheetJS + WebRTC
+      </div>
+      <div>
+        Zero Login • Everyday Driver Friendly • NMC &amp; Traffic Police Ready
+      </div>
+    </div>
+  </footer>
+
+  <div class="cj-toast-stack" id="toastStack" aria-live="polite"></div>
+
+  <script type="module" src="js/landing-app.js"></script>
+</body>
+</html>
