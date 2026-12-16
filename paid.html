@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ChakkaJaam — PAID Guarded + FREE Parking (Nagpur)</title>
+  <meta name="theme-color" content="#050811" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="" />
+  <link rel="stylesheet" href="css/design-system.css" />
+  <link rel="stylesheet" href="css/parking-map.css" />
+  <script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"></script>
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+</head>
+<body data-page-mode="paid">
+  <div class="cj-grid-backdrop" aria-hidden="true"></div>
+
+  <header class="cj-topbar">
+    <div class="cj-container cj-topbar__inner">
+      <a class="cj-brand" href="index.html">
+        <span class="cj-brand__logo" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+            <path d="M5 18V6H12.5C15.5 6 17.5 7.8 17.5 10.4C17.5 13 15.5 14.8 12.5 14.8H8.5V18H5Z" fill="#050811"/>
+            <circle cx="17.5" cy="17.5" r="3" fill="#050811"/>
+          </svg>
+        </span>
+        <span>
+          <span class="cj-brand__title">ChakkaJaam</span>
+          <span class="cj-brand__sub">PAID GUARDED + FREE GRID • DB2</span>
+        </span>
+      </a>
+
+      <div class="cj-topbar__actions">
+        <span class="cj-status-badge cj-status-badge--paid">PAID + FREE MODE</span>
+        <a class="cj-btn cj-btn--emerald cj-btn--sm" href="free.html">Switch to FREE Only →</a>
+        <a class="cj-btn cj-btn--ghost cj-btn--sm" href="operator.html">Sheet Sync</a>
+        <div class="cj-lang-switcher" role="group" aria-label="Language selector">
+          <button class="cj-lang-btn is-active" data-lang="en" type="button">EN</button>
+          <button class="cj-lang-btn" data-lang="mr" type="button">मराठी</button>
+          <button class="cj-lang-btn" data-lang="hi" type="button">हिंदी</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="cj-container">
+    <section class="cj-map-page-header">
+      <div>
+        <h1 style="font-family: var(--cj-font-display); font-size: clamp(1.5rem, 2.8vw, 2.2rem); font-weight: 800;" data-i18n="paidPageTitle">
+          PAID Guarded + FREE Side-Lane Parking Map
+        </h1>
+        <p style="color: var(--cj-text-muted); font-size: 0.92rem;" data-i18n="paidPageSub">
+          Strictly displaying verified PAID guarded parking plazas AND FREE side lanes from Excel / Google Sheet Database 2 on OpenStreetMap.
+        </p>
+      </div>
+      <div class="cj-pill" id="dbSourceBadge">Source: Loading DB2...</div>
+    </section>
+
+    <!-- AUTO GEOLOCATION BAR -->
+    <section class="cj-gps-banner">
+      <div>
+        <div style="font-weight: 700; font-size: 0.92rem;" id="gpsStatusText">Fetching your device GPS location automatically...</div>
+        <div class="cj-gps-banner__coords" id="gpsCoordsText">Lat: -- , Lng: --</div>
+      </div>
+      <div class="cj-sim-zones">
+        <button class="cj-btn cj-btn--cyan cj-btn--sm" id="recenterGpsBtn" type="button">📍 Re-fetch My GPS</button>
+        <span style="font-size: 0.76rem; color: var(--cj-text-muted);">Test Nagpur Hub:</span>
+        <button class="cj-chip" data-sim-zone="sitabuldi" type="button">Sitabuldi</button>
+        <button class="cj-chip" data-sim-zone="dharampeth" type="button">Dharampeth</button>
+        <button class="cj-chip" data-sim-zone="sadar" type="button">Sadar</button>
+        <button class="cj-chip" data-sim-zone="mahal" type="button">Mahal</button>
+      </div>
+    </section>
+
+    <!-- STRICT DATABASE 2 SEARCH -->
+    <section>
+      <div class="cj-search-bar">
+        <div class="cj-search-input-wrap">
+          <span class="cj-search-icon">🔍</span>
+          <input
+            id="parkingSearchInput"
+            class="cj-search-input"
+            type="search"
+            placeholder='Search "parking areas near me", Eternity Mall, Sadar Plaza, Dharampeth, Guarded...'
+          />
+        </div>
+        <button id="nearMeSearchBtn" class="cj-btn cj-btn--amber" type="button">
+          📍 Parking Areas Near Me
+        </button>
+        <button id="refreshSheetBtn" class="cj-btn cj-btn--ghost" type="button">
+          ↻ Sync Sheet
+        </button>
+      </div>
+
+      <div class="cj-filter-chips" id="zoneFilterChips">
+        <button class="cj-chip is-active" data-mode-filter="ALL" type="button">All DB2 (Paid + Free)</button>
+        <button class="cj-chip" data-mode-filter="PAID" type="button">🛡️ Paid Guarded Only</button>
+        <button class="cj-chip" data-mode-filter="FREE" type="button">🆓 Free Side-Lanes</button>
+        <button class="cj-chip" data-zone="Sitabuldi" type="button">Sitabuldi</button>
+        <button class="cj-chip" data-zone="Dharampeth" type="button">Dharampeth</button>
+        <button class="cj-chip" data-zone="Sadar" type="button">Sadar</button>
+        <button class="cj-chip" data-zone="Ramdaspeth" type="button">Ramdaspeth</button>
+        <button class="cj-chip" id="onlyAvailableChip" type="button">✓ Available Only</button>
+      </div>
+    </section>
+
+    <!-- OPENSTREETMAP + VERIFIED DB2 LIST -->
+    <section class="cj-workspace">
+      <div class="cj-map-shell">
+        <div id="cjMap"></div>
+        <div class="cj-map-overlay-legend">
+          <span><span class="cj-legend-dot" style="background: #06b6d4;"></span>Your Device GPS</span>
+          <span><span class="cj-legend-dot" style="background: #fbbf24;"></span>Paid Guarded (DB2)</span>
+          <span><span class="cj-legend-dot" style="background: #10b981;"></span>Free Side-Lane (DB2)</span>
+          <span><span class="cj-legend-dot" style="background: #ef4444;"></span>Not Available</span>
+        </div>
+      </div>
+
+      <aside class="cj-list-shell">
+        <div style="display: flex; justify-content: space-between; align-items: center; padding: 0.2rem 0.35rem;">
+          <strong style="font-family: var(--cj-font-display);" id="resultsCountLabel">0 Verified Paid + Free Zones</strong>
+          <span style="font-size: 0.76rem; color: var(--cj-text-muted);">Sorted: Available &amp; Nearest</span>
+        </div>
+        <div id="parkingResultsList" style="display: grid; gap: 0.8rem;"></div>
+      </aside>
+    </section>
+
+    <!-- LOGIC 3 STATEMENT -->
+    <section class="cj-responsibility-banner cj-responsibility-banner--paid">
+      <div>
+        <div class="cj-status-badge cj-status-badge--paid" style="margin-bottom: 0.45rem;">
+          SECURITY GUARD AVAILABILITY • GUARDED PARKING
+        </div>
+        <div class="cj-responsibility-banner__quote" data-i18n="paidStatement">
+          “You parked, our responsibility”
+        </div>
+        <p style="color: var(--cj-text-secondary); font-size: 0.92rem; margin-top: 0.3rem;">
+          Parking Yours • Responsibility Ours — Paid lots feature uniformed attendants, CCTV monitoring, and boom barriers. Snap a photo below for instant digital proof in your gallery.
+        </p>
+      </div>
+      <a href="#cameraSection" class="cj-btn cj-btn--amber">📸 Take Vehicle Photo Now ↓</a>
+    </section>
+
+    <!-- CAMERA & PERSISTENT VEHICLE PHOTO GALLERY -->
+    <section class="cj-camera-section" id="cameraSection">
+      <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 1rem; flex-wrap: wrap;">
+        <div>
+          <h2 style="font-family: var(--cj-font-display); font-size: 1.45rem; font-weight: 800;">
+            📸 Parked Vehicle Camera &amp; Proof Gallery
+          </h2>
+          <p style="color: var(--cj-text-muted); font-size: 0.88rem;">
+            Capture your parked vehicle + bay number. Automatically stamps GPS, timestamp &amp; lot name and saves directly to your offline Gallery.
+          </p>
+        </div>
+        <span class="cj-pill" id="selectedLaneForCamera">Selected Lot: Auto-nearest</span>
+      </div>
+
+      <div class="cj-camera-layout">
+        <div>
+          <div class="cj-viewfinder">
+            <video id="cameraVideo" autoplay playsinline muted></video>
+            <div class="cj-viewfinder__hud"></div>
+            <div id="cameraPlaceholder" style="text-align: center; padding: 1.5rem; color: var(--cj-text-muted);">
+              <div style="font-size: 2.3rem; margin-bottom: 0.5rem;">📷</div>
+              <div>Tap <strong>Open Camera</strong> or use <strong>Native Phone Camera</strong> to capture your parked vehicle.</div>
+            </div>
+          </div>
+
+          <div style="margin-top: 0.85rem;">
+            <input id="vehicleNoteInput" class="cj-input" type="text" placeholder="Optional vehicle number / token ID (e.g. MH-31-AB-4412 • Bay B2)" />
+          </div>
+
+          <div class="cj-camera-controls">
+            <button id="openCameraBtn" class="cj-btn cj-btn--amber" type="button">📷 Open Live Camera</button>
+            <button id="capturePhotoBtn" class="cj-btn cj-btn--cyan" type="button" disabled>⚡ Capture &amp; Save to Gallery</button>
+            <button id="switchCameraBtn" class="cj-btn cj-btn--ghost cj-btn--sm" type="button" disabled>🔄 Flip Camera</button>
+            <label class="cj-btn cj-btn--ghost cj-btn--sm" style="cursor: pointer;">
+              📱 Native Camera / Upload
+              <input id="nativeCameraInput" type="file" accept="image/*" capture="environment" hidden />
+            </label>
+          </div>
+        </div>
+
+        <div>
+          <div style="display: flex; justify-content: space-between; align-items: center;">
+            <h3 style="font-family: var(--cj-font-display); font-size: 1.12rem;">Saved Vehicle Gallery (<span id="galleryCount">0</span>)</h3>
+            <span style="font-size: 0.78rem; color: var(--cj-text-muted);">Stored offline on your device</span>
+          </div>
+          <div class="cj-gallery-grid" id="photoGalleryGrid"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="cj-modal" id="photoModal" role="dialog" aria-modal="true">
+    <div class="cj-modal__content">
+      <div style="display: flex; justify-content: space-between; align-items: center;">
+        <strong id="modalTitle">Vehicle Parking Proof</strong>
+        <button class="cj-btn cj-btn--sm" id="closeModalBtn" type="button">✕ Close</button>
+      </div>
+      <img id="modalImage" src="" alt="Parked vehicle proof" />
+      <div style="display: flex; justify-content: space-between; align-items: center; gap: 0.75rem; flex-wrap: wrap;">
+        <span id="modalMeta" style="font-size: 0.84rem; color: var(--cj-text-muted);"></span>
+        <a id="modalDownloadBtn" class="cj-btn cj-btn--amber cj-btn--sm" download="chakkajaam-parked-vehicle.jpg">⬇ Save to Device Gallery</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="cj-toast-stack" id="toastStack" aria-live="polite"></div>
+  <canvas id="watermarkCanvas" hidden></canvas>
+
+  <script type="module" src="js/parking-page.js"></script>
+</body>
+</html>
